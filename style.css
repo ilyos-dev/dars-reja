@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  padding: 20px;
+  color: #1b5e20;
+  transition: background 0.3s, color 0.3s;
+}
+
+.top-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  text-align: center;
+  color: #1b5e20;
+}
+
+#theme-toggle {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #66bb6a;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#theme-toggle:hover {
+  background: #43a047;
+}
+
+#search {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid #66bb6a;
+  outline: none;
+  font-size: 16px;
+  margin: 20px 0;
+  transition: border-color 0.3s;
+}
+
+#search:focus {
+  border-color: #2e7d32;
+}
+
+#lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(46,125,50,0.15);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(to right, #43a047, #66bb6a);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(46,125,50,0.25);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+.card p {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.day {
+  font-size: 13px;
+  font-weight: bold;
+  color: #388e3c;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.oson { background: #66bb6a; }
+.orta { background: #ffa726; }
+.qiyin { background: #ef5350; }
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  #search {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+
+/* DARK MODE */
+body.dark {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark #search {
+  border-color: #555;
+  background: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark .card {
+  background: #1e1e1e;
+  color: #e0e0e0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+body.dark .card::before {
+  background: linear-gradient(to right, #43a047, #66bb6a);
+}
+
+body.dark .badge.oson { background: #388e3c; }
+body.dark .badge.orta { background: #ffb74d; }
+body.dark .badge.qiyin { background: #e53935; }
+
+body.dark #theme-toggle {
+  background: #555;
+  color: #fff;
+}
+
+body.dark #theme-toggle:hover {
+  background: #777;
+}
